@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic RAG - Workflow Diagram</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .diagram-container { background-color: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; max-width: 800px; width: 100%; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .node { border-radius: 8px; padding: 15px; margin: 10px auto; width: 80%; max-width: 400px; color: white; position: relative; font-weight: bold; }
+        .start { background-color: #2ecc71; } 
+        .step { background-color: #3498db; } 
+        .choice { background-color: #f39c12; } 
+        .stop { background-color: #e74c3c; } 
+        .db { background-color: #9b59b6; } 
+        .vector { background-color: #1abc9c; } 
+        .arrow { width: 2px; height: 30px; background-color: #333; margin: 0 auto; position: relative; }
+        .arrow::after { content: ''; position: absolute; bottom: -5px; left: -4px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+        .choice-arrows { display: flex; justify-content: center; width: 80%; margin: 10px auto; gap: 40px; }
+        .branch { text-align: center; }
+        .condition { font-size: 0.9em; color: #555; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <h1>📊 Agentic RAG - Workflow Diagram (Phase C)</h1>
+        
+        <div class="node start">StartEvent<br>(קבלת שאלה מהמשתמש)</div>
+        <div class="arrow"></div>
+        
+        <div class="node step">router Step<br>(בדיקת תקינות וניתוב שאלה)</div>
+        <div class="arrow"></div>
+        
+        <div class="node choice">Router Event</div>
+        
+        <div class="choice-arrows">
+            <div class="branch">
+                <div class="condition">[שליפה מובנית - Structured]</div>
+                <div class="node db">handle_structured Step<br>(קריאה מה-JSON Database)</div>
+                <div class="arrow"></div>
+            </div>
+            <div class="branch">
+                <div class="condition">[חיפוש סמנטי - Semantic]</div>
+                <div class="node vector">retrieve Step<br>(חיפוש ב-Pinecone & Confidence Check)</div>
+                <div class="arrow"></div>
+                <div class="node step">synthesize Step<br>(ניסוח תשובה ע"י LLM)</div>
+                <div class="arrow"></div>
+            </div>
+        </div>
+        
+        <div class="node stop">StopEvent<br>(הצגת תשובה סופית ב-Gradio)</div>
+    </div>
+</body>
+</html>
